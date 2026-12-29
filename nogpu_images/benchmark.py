@@ -122,7 +122,8 @@ def worker(setup, pictures, prompts, threads, model, into, result):
         "same_prompt": [timed(PROMPT, SEED, f"{setup}-same-{n}.png") for n in range(pictures)],
         "peak_ram_gb_same_prompt": peak_ram_gb(),
     }
-    new = [timed(p, SEED + n, f"{setup}-new-{n}.png") for n, p in enumerate(NEW_PROMPTS[:prompts])]
+    asked = NEW_PROMPTS[: prompts + 1] if prompts else ()  # the first one is the warm-up
+    new = [timed(p, SEED + n, f"{setup}-new-{n}.png") for n, p in enumerate(asked)]
     facts |= {
         "new_prompt_warm_up": new[0] if new else None,
         "new_prompt": new[1:],
@@ -320,8 +321,6 @@ def from_command_line(arguments=None):
         parser.error("--pictures is 1 to 20")
     if not 0 <= args.prompts <= len(NEW_PROMPTS) - 1:
         parser.error(f"--prompts is 0 to {len(NEW_PROMPTS) - 1}")
-    if args.prompts:
-        args.prompts += 1  # the warm-up
     if args.worker and not (args.into and args.result and args.model_dir):
         parser.error("--worker is started by the test itself")
     return args
