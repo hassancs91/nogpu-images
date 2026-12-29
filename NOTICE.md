@@ -18,7 +18,7 @@ The files come from https://huggingface.co/hassancs91/sana-sprint-0.6b-openvino-
 | Part | Original | Made by | Licence |
 |---|---|---|---|
 | Main model (`transformer`) | [Sana-Sprint 0.6B](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers) | NVIDIA | Apache 2.0 |
-| Prompt reader (`text_encoder`, `tokenizer`) | [Gemma 2 2B IT](https://huggingface.co/google/gemma-2-2b-it) | Google | [Gemma Terms of Use](https://ai.google.dev/gemma/terms) |
+| Prompt reader (`text_encoder`, `tokenizer`) | [Gemma 2 2B IT](https://huggingface.co/google/gemma-2-2b-it) | Google | [Gemma Terms of Use](https://gemma.ai/resources/terms) |
 | Decoder (`vae_decoder_8bit_sums`) | [DC-AE f32c32 SANA 1.1](https://huggingface.co/mit-han-lab/dc-ae-f32c32-sana-1.1-diffusers) | MIT Han Lab | MIT on its page; its code is Apache 2.0 |
 
 Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
