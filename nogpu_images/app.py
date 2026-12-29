@@ -256,14 +256,14 @@ class Handler(BaseHTTPRequestHandler):
         return None
 
     def do_POST(self):
+        size = self.headers.get("Content-Length", "")
+        if not size.isdigit() or int(size) > 20_000:
+            return self.say(400, problem="The request is too long.")
+        body = self.rfile.read(int(size))  # read before any answer, so the connection ends cleanly
         # only this page may ask: another website cannot send this content type unasked
         json_sent = self.headers.get("Content-Type") == "application/json"
         if self.path not in ("/make", "/setup") or not json_sent or not self.from_this_pc():
             return self.say(404, problem="Nothing here.")
-        size = self.headers.get("Content-Length", "")
-        if not size.isdigit() or int(size) > 20_000:
-            return self.say(400, problem="The request is too long.")
-        body = self.rfile.read(int(size))
         if self.path == "/setup":
             try:
                 self.app.switch(asked_setup(body))

@@ -108,7 +108,7 @@ def test_bad_requests_get_a_plain_answer(running):
     assert call(port, "POST", "/make", '{"prompt": "a cat"}', form)[0].status == 404
     assert call(port, "GET", "/state", headers={"Host": "example.com"})[0].status == 404
     too_long = {"Content-Length": "30000"}  # refused by its size, before any of it is read
-    assert call(port, "POST", "/make", "x", too_long)[0].status == 400
+    assert call(port, "POST", "/make", "", too_long)[0].status == 400
     made.painter = None
     answer, data = call(port, "POST", "/make", json.dumps({"prompt": "a cat"}))
     assert answer.status == 503 and "loading" in json.loads(data)["problem"]
