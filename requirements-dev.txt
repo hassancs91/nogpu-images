@@ -1,0 +1,2 @@
+# For the tests only: pip install -r requirements-dev.txt, then: python -m pytest
+pytest==9.2.0

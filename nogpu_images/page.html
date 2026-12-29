@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoGPU Images</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Schibsted; src: url(/fonts/schibsted.woff2); font-weight: 400 900; }
+  @font-face { font-family: News; src: url(/fonts/newsreader-display.woff2); font-weight: 200 800; }
+  :root { color-scheme: light; --paper: #FAFAF8; --ink: #1C1C1B; --soft: #5F5F5A; --line: #DADAD5; --yellow: #F8C422; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; grid-template: auto minmax(0, 1fr) / 440px minmax(0, 1fr); background: var(--paper); color: var(--ink); font: 17px/1.45 Schibsted, "Segoe UI", system-ui, sans-serif; }
+  button, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 14px 28px; background: #fff; border-bottom: 2px solid var(--ink); }
+  header svg { width: 42px; height: 42px; flex: none; }
+  h1 { margin: 0; font: 500 34px/1 News, Georgia, serif; letter-spacing: -.035em; }
+  #what { margin: 0; padding-left: 14px; border-left: 1px solid var(--line); color: var(--soft); }
+  #score { margin: 0 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 3px 6px 3px 16px; border: 2px solid var(--ink); border-radius: 12px; font-weight: 650; white-space: nowrap; }
+  #score b { font-size: 25px; line-height: 1.3; font-weight: 750; padding: 0 12px; border-radius: 7px; background: var(--yellow); }
+  #score.beaten { animation: beaten .5s ease-out 3; }
+  @keyframes beaten { 50% { background: var(--yellow); scale: 1.06; } }
+  #status { margin: 0 0 0 14px; min-width: 168px; justify-content: flex-end; display: flex; align-items: center; gap: 10px; font-weight: 650; }
+  #status::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+  .ready #status::before { background: var(--ink); }
+  .making #status::before { background: var(--yellow); }
+
+  aside { display: flex; flex-direction: column; gap: 22px; padding: 24px 28px; background: #fff; border-right: 2px solid var(--ink); overflow-y: auto; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  label { font-weight: 700; }
+  #idea { border: 0; background: none; padding: 8px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
+  #idea:hover { color: var(--ink); }
+  textarea { display: block; width: 100%; height: 148px; resize: none; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); font-size: 18px; }
+  .start { display: flex; gap: 12px; margin-top: 14px; }
+  #seedbox { flex: 0 0 128px; display: flex; flex-direction: column; justify-content: center; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); }
+  #seedbox:focus-within { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  #seedbox label { font-size: 13px; line-height: 1.2; color: var(--soft); }
+  #seed { width: 100%; padding: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 18px; font-weight: 650; line-height: 1.3; color: inherit; }
+  #seed::placeholder { color: var(--soft); opacity: 1; font-weight: 400; }
+  #go { flex: 1; min-height: 62px; font-size: 22px; font-weight: 750; border: 2px solid var(--ink); border-radius: 14px; background: var(--yellow); box-shadow: 0 4px 0 var(--ink); }
+  #go:active:not(:disabled) { translate: 0 4px; box-shadow: none; }
+  #go:disabled { background: #EEEEEA; color: var(--soft); cursor: default; }
+  #setups { margin: 16px 0 0; padding: 0; border: 0; }
+  #setups legend { padding: 0; font-weight: 700; }
+  #setups div { display: flex; gap: 8px; margin-top: 6px; }
+  #setups button { flex: 1; min-height: 40px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); font-weight: 650; }
+  #setups button[aria-pressed="true"] { background: var(--yellow); }
+  #setups button:disabled { color: var(--soft); cursor: default; }
+  #setupnote { margin: 6px 0 0; font-size: 14px; line-height: 1.35; color: var(--soft); }
+  #problem { margin: 12px 0 0; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px; }
+
+  .meter { flex: 1 1 190px; min-height: 176px; max-height: 300px; display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 14px; }
+  .meter h2 { margin: 0; font-size: 17px; font-weight: 700; }
+  .meter .now { font-size: 42px; font-weight: 750; line-height: 1; letter-spacing: -.04em; }
+  .meter .now small { font-size: .5em; letter-spacing: 0; margin-left: .15em; }
+  .meter canvas { flex: 1; width: 100%; height: 0; min-height: 70px; margin: 8px 0; }
+  .meter dl { display: flex; gap: 24px; margin: 0; }
+  .meter dl div { display: flex; align-items: baseline; gap: 7px; }
+  dt { color: var(--soft); font-size: 15px; } dd { margin: 0; font-weight: 700; }
+  dt::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; background: #D4D4CE; }
+  .hot dt::before { background: var(--yellow); }
+
+  main { overflow-y: auto; padding: 24px 28px; container-type: size; background: radial-gradient(circle, #d9d9d4 1px, transparent 1.3px) 0 0 / 24px 24px; }
+  /* the newest picture takes four places; two rows of places fill the height of the window */
+  #grid { --gap: 16px; --cell: min((100cqw - 3 * var(--gap)) / 4, (100cqh - var(--gap)) / 2); display: grid; grid-template-columns: repeat(auto-fill, var(--cell)); grid-auto-rows: var(--cell); gap: var(--gap); justify-content: center; list-style: none; margin: 0; padding: 0; }
+  #grid li { position: relative; border-radius: 14px; overflow: hidden; background: #fff; border: 2px solid var(--ink); }
+  #grid li:first-child { grid-area: span 2 / span 2; }
+  #grid li.empty { background: #ffffffb0; border: 2px dashed #CFCFC9; }
+  .tile { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+  .tile:focus-visible { outline-offset: -5px; }
+  .tile img, #grid canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #grid canvas { image-rendering: pixelated; }
+  .time { position: absolute; left: 10px; bottom: 10px; padding: 1px 10px; font-weight: 750; background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px; }
+  li:first-child .time { left: 18px; bottom: 18px; font-size: clamp(34px, 6cqh, 60px); line-height: 1.15; padding: 3px 18px; border-radius: 14px; }
+  .work { position: absolute; left: 18px; bottom: 18px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 20px 12px; }
+  .clock { display: block; font-size: clamp(64px, 15cqh, 150px); font-weight: 750; line-height: 1; letter-spacing: -.05em; }
+  .stage { font-size: 19px; font-weight: 600; }
+  .fresh img { animation: arrive .45s ease-out; }
+  @keyframes arrive { from { opacity: 0; } }
+
+  dialog { border: 2px solid var(--ink); border-radius: 18px; padding: 0; background: #fff; color: var(--ink); max-width: none; max-height: none; overflow: hidden; }
+  dialog::backdrop { background: #1C1C1BCC; }
+  dialog[open] { display: grid; grid-template-columns: min(84vh, 62vw) 320px; }
+  dialog img { display: block; width: 100%; aspect-ratio: 1; }
+  dialog section { padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+  dialog p { margin: 0; overflow-wrap: anywhere; } #bigtime { font-size: 46px; font-weight: 750; line-height: 1; }
+  dialog button, dialog a { min-height: 48px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+  dialog button:hover, dialog a:hover { background: var(--yellow); }
+  #bigseed { color: var(--soft); } #reuse { margin-top: auto; }
+
+  @media (max-height: 860px) { aside { gap: 14px; padding-block: 16px; } textarea { height: 112px; font-size: 16px; padding-block: 9px; } #go { min-height: 54px; } .meter { min-height: 150px; padding-top: 10px; } .meter canvas { min-height: 50px; } }
+  @media (max-width: 960px) {
+    html, body { height: auto; } body { display: block; }
+    h1 { font-size: 26px; } header { flex-wrap: wrap; } #what { display: none; } #status { margin-left: auto; min-width: 0; } #score { order: 1; margin: 0; } header, aside, main { padding-inline: 16px; }
+    aside { border-right: 0; border-bottom: 2px solid var(--ink); } .meter { flex: none; height: 210px; }
+    main { container-type: inline-size; } #grid { --cell: calc((100cqw - var(--gap)) / 2); } .clock { font-size: 72px; }
+    dialog[open] { grid-template-columns: 90vw; max-height: 94vh; overflow-y: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fresh img, #score.beaten { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="10" fill="#F8C422" stroke="#1C1C1B" stroke-width="2"/><path d="M10 10h7v7h-7zM25 10h7v7h-7zM17.500 17.500h7v7h-7zM10 25h7v7h-7zM25 25h7v7h-7z" fill="#1C1C1B"/></svg>
+  <h1>NoGPU Images</h1>
+  <p id="what">AI image generator</p>
+  <p id="score"><span id="scorename">Fastest picture</span> <b class="num" id="best">–</b></p>
+  <p id="status" role="status">Loading the model</p>
+</header>
+<aside>
+  <form id="form">
+    <div class="row"><label for="prompt">Prompt</label><button type="button" id="idea">Give me an idea</button></div>
+    <textarea id="prompt" maxlength="1000" spellcheck="false">A tiger drinking from a jungle river, reflection in the water, morning light, photograph</textarea>
+    <div class="start">
+      <div id="seedbox"><label for="seed">Seed</label><input id="seed" class="num" inputmode="numeric" maxlength="10" placeholder="Random" autocomplete="off"></div>
+      <button id="go" disabled>Loading</button>
+    </div>
+    <fieldset id="setups">
+      <legend>Setup</legend>
+      <div><button type="button" value="fast" aria-pressed="false">Fast</button><button type="button" value="low-memory" aria-pressed="false">Low memory</button></div>
+      <p id="setupnote"></p>
+    </fieldset>
+    <p id="problem" role="alert" hidden></p>
+  </form>
+  <section class="meter" id="cpu">
+    <div class="row"><h2>CPU used by this app</h2><span class="now num">0<small>%</small></span></div>
+    <canvas role="img" aria-label="CPU use over the last 30 seconds"></canvas>
+    <dl><div><dt>Waiting</dt><dd class="num idle">–</dd></div><div class="hot"><dt>Generating</dt><dd class="num work-use">–</dd></div></dl>
+  </section>
+  <section class="meter" id="ram">
+    <div class="row"><h2>RAM used by this app</h2><span class="now num">0<small>GB</small></span></div>
+    <canvas role="img" aria-label="RAM use over the last 30 seconds"></canvas>
+    <dl><div><dt>Waiting</dt><dd class="num idle">–</dd></div><div class="hot"><dt>Generating</dt><dd class="num work-use">–</dd></div></dl>
+  </section>
+</aside>
+<main><ul id="grid" aria-label="Pictures, newest first"></ul></main>
+<dialog id="big" aria-label="Picture"><img alt=""><section><p id="bigtime" class="num"></p><p id="bigprompt"></p><p id="bigseed" class="num"></p><button id="reuse">Use this prompt</button><button id="again">Use prompt and seed</button><a id="save">Save the picture</a><button id="close">Close</button></section></dialog>
+<script>
+{
+  const $ = id => document.getElementById(id), WINDOW = 30, LAG = 0.45, SLOTS = 5;
+  const IDEAS = [
+    "A red fox sitting on a mossy rock in a misty pine forest at sunrise, soft golden light through the trees, detailed fur, photograph",
+    "A barn owl flying over a snowy field at dusk, wings wide open, wildlife photograph",
+    "A wooden sailing ship inside a glass bottle, warm light, macro photograph",
+    "A small robot watering a plant on a windowsill, soft morning light, photograph",
+    "An ancient library with tall shelves and beams of sunlight in the dust, wide photograph",
+    "A street in an old Mediterranean village with flowers and blue doors, sunny day, photograph",
+    "A mechanical watch with its gears visible, macro photograph, dramatic light",
+    "An elephant walking through golden grass at sunset, dust in the air, photograph",
+    "A bowl of ramen with steam rising, dark wooden table, food photograph",
+    "A lighthouse on a cliff during a storm, huge waves, dramatic sky, photograph"];
+  const NOT_RUNNING = "NoGPU Images is not running. Start it again with setup-and-run.cmd.";
+  const SETUP_NOTES = {
+    "fast": "Everything stays in memory: about 8 GB of RAM. Every prompt takes the same time.",
+    "low-memory": "One part of the model at a time: about 5 GB of RAM. A new prompt takes about twice as long; another picture of the same prompt does not." };
+  let idea = 0, setup = "", busy = false, ready = false, readings = [], offset = Infinity, grid = "", clock = null;
+
+  // ---- pictures
+  const make = (tag, name, text) => { const e = document.createElement(tag); if (name) e.className = name; if (text) e.textContent = text; return e; };
+  function fill() {
+    document.querySelectorAll("#grid .empty").forEach(e => e.remove());
+    for (let n = $("grid").children.length; n < SLOTS; n++) $("grid").append(make("li", "empty"));
+  }
+  function show(tile, source, facts) {
+    const open = make("button", "tile"), img = make("img");
+    img.src = source; img.alt = facts.prompt; open.title = facts.prompt;
+    open.append(img, make("span", "time num", facts.seconds.toFixed(1) + " s"));
+    open.onclick = () => {
+      $("big").querySelector("img").src = source; $("big").querySelector("img").alt = facts.prompt;
+      $("bigtime").textContent = facts.seconds.toFixed(1) + " s"; $("bigprompt").textContent = facts.prompt;
+      $("save").href = source; $("save").download = facts.file;
+      $("bigseed").textContent = "Seed " + facts.seed;
+      const use = seed => { $("prompt").value = facts.prompt; $("seed").value = seed; $("big").close(); $("prompt").focus(); };
+      $("reuse").onclick = () => use(""); $("again").onclick = () => use(facts.seed);
+      $("big").showModal();
+    };
+    tile.replaceChildren(open);
+  }
+  $("close").onclick = () => $("big").close();
+  $("big").onclick = e => { if (e.target === $("big")) $("big").close(); };
+
+  function used(facts) {
+    $("cpu").querySelector(".work-use").textContent = facts.cpu_percent + "%";
+    $("ram").querySelector(".work-use").textContent = facts.ram_gb.toFixed(1) + " GB";
+  }
+
+  // the fastest picture made in this browser, kept after a restart
+  const KEY = "nogpu-images-fastest";
+  let best = Infinity, calm;
+  try { best = Number(localStorage.getItem(KEY)) || Infinity; } catch (e) { /* kept until the page closes */ }
+  function showBest() { $("best").textContent = best === Infinity ? "–" : best.toFixed(2) + " s"; }
+  function score(seconds) {
+    if (seconds >= best) return;
+    best = seconds; showBest();
+    try { localStorage.setItem(KEY, best); } catch (e) { /* kept until the page closes */ }
+    $("score").className = "beaten"; $("scorename").textContent = "New record"; clearTimeout(calm);
+    calm = setTimeout(() => { $("score").className = ""; $("scorename").textContent = "Fastest picture"; }, 4000);
+  }
+
+  // the model's own 32 x 32 grid: pure noise first, then what it made of it
+  function paintGrid(canvas, data) {
+    const raw = atob(data), g = canvas.getContext("2d"), image = g.createImageData(32, 32);
+    for (let i = 0; i < 1024; i++) { for (let c = 0; c < 3; c++) image.data[i * 4 + c] = raw.charCodeAt(i * 3 + c); image.data[i * 4 + 3] = 255; }
+    g.putImageData(image, 0, 0);
+  }
+
+  function status(text, name) { $("status").textContent = text; document.body.className = name || ""; }
+  function button(text, off) { $("go").textContent = text; $("go").disabled = off; }
+  function trouble(text) { $("problem").textContent = text; $("problem").hidden = !text; }
+
+  $("form").onsubmit = async e => {
+    e.preventDefault();
+    if (busy || !ready) return;
+    // an empty box is a new seed every time; the same prompt and seed give the same picture
+    const typed = $("seed").value.trim(), seed = typed ? Number(typed) : null;
+    if (typed && !(/^\d+$/.test(typed) && seed < 2 ** 31)) { trouble("The seed is a whole number from 0 to 2147483647. Leave it empty for a random one."); return; }
+    const start = performance.now(), prompt = $("prompt").value;
+    busy = true; trouble(""); button("Generating", true); status("Generating", "making");
+    const tile = make("li"), canvas = make("canvas"), work = make("div", "work"), stage = make("span", "stage", "Starting");
+    canvas.width = canvas.height = 32;
+    clock = make("span", "clock num", "0.0"); work.append(clock, stage); tile.append(canvas, work);
+    $("grid").prepend(tile); fill(); document.querySelector("main").scrollTop = 0;
+    tile.live = { canvas, stage, start }; live = tile.live;
+    try {
+      const r = await fetch("/make", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, seed }) });
+      if (!r.ok) throw new Error((await r.json()).problem);
+      const facts = JSON.parse(r.headers.get("X-Facts")), source = URL.createObjectURL(await r.blob()), img = new Image();
+      img.src = source; await img.decode();
+      // the time runs from the click until the picture can be seen
+      const seconds = (performance.now() - start) / 1000;
+      show(tile, source, { ...facts, prompt, seconds }); tile.className = "fresh";
+      used(facts); score(seconds);
+      window.last = { seconds, facts };
+    } catch (problem) {
+      tile.remove(); fill();
+      trouble(problem instanceof TypeError ? NOT_RUNNING : problem.message);
+    }
+    live = clock = null; busy = false; button("Generate", false); status("Ready", "ready");
+  };
+  let live = null;
+
+  // ---- the two setups: the choice is kept by the app for the next start
+  const setups = document.querySelectorAll("#setups button");
+  function showSetup(name) { setup = name; setups.forEach(b => b.setAttribute("aria-pressed", b.value === name)); $("setupnote").textContent = SETUP_NOTES[name] || ""; }
+  setups.forEach(b => b.onclick = async () => {
+    if (busy || !ready || b.value === setup) return;
+    trouble("");
+    try {
+      const r = await fetch("/setup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ setup: b.value }) });
+      if (!r.ok) throw new Error((await r.json()).problem);
+      ready = false; readyAt = Infinity; showSetup(b.value); button("Loading", true); status("Loading the model");
+    } catch (problem) { trouble(problem instanceof TypeError ? NOT_RUNNING : problem.message); }
+  });
+  $("seed").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("form").requestSubmit(); } };
+  $("seed").oninput = $("prompt").oninput = () => trouble("");
+  // Enter starts it, Shift and Enter makes a new line
+  $("prompt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } };
+  $("idea").onclick = () => { $("prompt").value = IDEAS[idea++ % IDEAS.length]; };
+
+  // ---- what the app uses
+  const idleOf = key => {
+    // waiting only: nothing from loading, and nothing within 1.5 s of a picture
+    const rest = readings.filter((r, i) => r.t > readyAt && !readings.some(o => o.making && r.t - o.t < 1.5 && o.t - r.t < 0.5));
+    return rest.length < 5 ? null : rest.reduce((a, r) => a + r[key], 0) / rest.length;
+  };
+  let readyAt = Infinity;
+  async function follow() {
+    try {
+      const last = readings.length ? readings[readings.length - 1].t : 0, s = await (await fetch("/state?after=" + last)).json();
+      const here = performance.now() / 1000;
+      if (s.readings.length) {
+        readings = readings.concat(s.readings).filter(r => r.t > s.readings[s.readings.length - 1].t - 60);
+        const now = readings[readings.length - 1];
+        offset = Math.min(offset, here - now.t);
+        $("cpu").querySelector(".now").firstChild.data = Math.round(now.cpu);
+        $("ram").querySelector(".now").firstChild.data = now.ram.toFixed(1);
+        if (s.ready && readyAt === Infinity) readyAt = now.t + 1.5;
+        const cpu = idleOf("cpu"), ram = idleOf("ram");
+        if (cpu !== null) { $("cpu").querySelector(".idle").textContent = Math.round(cpu) + "%"; $("ram").querySelector(".idle").textContent = ram.toFixed(1) + " GB"; }
+      }
+      if (live && s.stage) { live.stage.textContent = s.stage; if (s.grid !== grid) { grid = s.grid; paintGrid(live.canvas, grid); } }
+      if (s.setup !== setup) showSetup(s.setup);
+      if (s.problem && !s.ready) { ready = false; trouble(s.problem); status("Stopped"); button("Not available", true); }
+      else if (s.ready && !ready) { ready = true; trouble(""); button("Generate", false); status("Ready", "ready"); }
+      else if (!s.ready && !busy) { ready = false; readyAt = Infinity; button("Loading", true); status(s.loading || "Loading the model"); }
+    } catch (e) {
+      if (!busy) { ready = false; readings = []; offset = Infinity; readyAt = Infinity; status("Not running"); button("Not running", true); }
+    }
+    setTimeout(follow, 200);
+  }
+
+  function chart(id, key, top, marks, unit) {
+    const canvas = $(id).querySelector("canvas"), g = canvas.getContext("2d"), scale = devicePixelRatio, w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(h * scale)) { canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale); }
+    g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, w, h);
+    const right = w - 46, end = performance.now() / 1000 - offset - LAG, x = t => right + (t - end) / WINDOW * right, y = v => h - 8 - v / top * (h - 16);
+    g.font = "13px Schibsted, sans-serif"; g.fillStyle = "#5F5F5A"; g.strokeStyle = "#E6E6E1"; g.lineWidth = 1; g.textBaseline = "middle";
+    for (const m of marks) { g.beginPath(); g.moveTo(0, y(m)); g.lineTo(right, y(m)); g.stroke(); g.fillText(m + unit, right + 8, y(m)); }
+    if (readings.length < 2) return;
+    g.save(); g.beginPath(); g.rect(0, 0, right, h); g.clip();
+    for (let i = 1; i < readings.length; i++) {
+      const a = readings[i - 1], b = readings[i]; if (x(b.t) < 0) continue;
+      g.fillStyle = b.making ? "#F8C422" : "#E4E4DF"; g.beginPath(); g.moveTo(x(a.t), y(0)); g.lineTo(x(a.t), y(a[key])); g.lineTo(x(b.t) + .6, y(b[key])); g.lineTo(x(b.t) + .6, y(0)); g.fill();
+    }
+    g.strokeStyle = "#1C1C1B"; g.lineWidth = 2.5; g.lineJoin = "round"; g.beginPath();
+    readings.forEach((r, i) => i ? g.lineTo(x(r.t), y(r[key])) : g.moveTo(x(r.t), y(r[key]))); g.stroke(); g.restore();
+  }
+  let drawn = 0;
+  function frame(now) {
+    if (live) clock.textContent = ((performance.now() - live.start) / 1000).toFixed(1);
+    if (now - drawn > 32) { // 30 a second is smooth enough, and leaves the CPU to the model
+      drawn = now; chart("cpu", "cpu", 100, [0, 50, 100], "%"); chart("ram", "ram", 10, [0, 5, 10], " GB");
+    }
+    requestAnimationFrame(frame);
+  }
+
+  fill(); showBest(); follow(); requestAnimationFrame(frame);
+  fetch("/pictures").then(r => r.json()).then(s => {
+    for (const p of s.pictures) { const tile = make("li"); show(tile, "/pictures/" + p.file, p); $("grid").prepend(tile); used(p); }
+    fill();
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

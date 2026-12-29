@@ -1,0 +1,8 @@
+# What NoGPU Images needs, at the versions it was measured with.
+# requirements.txt is made from this file (the command is at its top) and names every package.
+openvino==2026.5.1
+numpy==2.5.5
+pillow==13.0.0
+tokenizers==0.22.2
+psutil==7.2.2
+huggingface-hub==1.33.0

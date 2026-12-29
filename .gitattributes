@@ -1,0 +1,7 @@
+# Line ends are fixed, so every copy of the repo holds the same bytes.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# One changed byte in this text changes every picture: it is never converted.
+nogpu_images/prompt_instruction.txt -text
+*.woff2 binary
