@@ -9,7 +9,7 @@ This is the app from the first video of the channel [One Bit Less](https://www.y
 ## What PC it needs
 
 - Windows 11, 64-bit, with an Intel or AMD processor. Windows 10 and Linux should work, but they are not tested.
-- RAM: 16 GB for the fast setup. The low-memory setup holds less than 5 GB itself and is made for PCs with 8 GB, but it has not been tried on a real 8 GB PC yet.
+- RAM: 16 GB for the fast setup, which holds about 7.6 GB itself. The low-memory setup holds less than 5 GB itself and is made for PCs with 8 GB, but it has not been tried on a real 8 GB PC yet.
 - 5 GB of free space on the drive.
 - Internet for the first start only. It downloads the model (about 3.4 GB) and Python with the packages (a few hundred MB).
 - No graphics card is needed. If the PC has one, the app does not use it.
@@ -71,9 +71,9 @@ You choose the setup on the page, under the prompt. The app remembers your choic
 | | Fast | Low memory |
 |---|---|---|
 | How it works | All three parts of the model stay in memory | One part of the model in memory at a time |
-| RAM the app holds | about 7.7 GB | about 4.4 to 4.7 GB at the most |
-| A new prompt | about 5 seconds | about 10 seconds |
-| Another picture of the same prompt | about 5 seconds | about 4.4 seconds |
+| RAM the app holds | about 7.6 GB | about 4.4 to 4.7 GB at the most |
+| A new prompt | about 5 seconds | about 10 to 11 seconds |
+| Another picture of the same prompt | about 5 seconds | about 4.5 seconds |
 
 These times are from the desktop PC below. Why the difference: the part that reads your prompt is the largest part (2.6 GB). The low-memory setup loads it only to read a new prompt, with the other parts out of memory, and then lets it go. So a new prompt costs loading time. Another picture of the same prompt (a new seed) skips all that.
 
@@ -89,10 +89,10 @@ All times are for one 1024 x 1024 picture, 2 steps, CPU only, with the model alr
 
 | Setup | A new prompt | The same prompt again | Most RAM the app held | From starting the app to the first picture |
 |---|---|---|---|---|
-| Fast | TODAY_FAST_NEW | TODAY_FAST_SAME | TODAY_FAST_RAM | TODAY_FAST_COLD |
-| Low memory | TODAY_LOW_NEW | TODAY_LOW_SAME | TODAY_LOW_RAM | TODAY_LOW_COLD |
+| Fast | 4.6 s (4.5 to 5.2) | 4.6 s (4.2 to 4.8) | 7.6 GB | 11.3 s (9.8 to 12.1) |
+| Low memory | 11.0 s (10.6 to 13.2) | 4.6 s (4.3 to 4.8) | 4.7 GB | 12.0 s (11.0 to 12.1) |
 
-TODAY_CONDITIONS
+Measured on 2026-12-29 with this repo, freshly installed. Each number is the median, with the lowest and the highest in brackets: 30 new prompts, 15 repeats of one prompt and 3 starts for each setup (3 runs of the timing test). The engine used all 24 cores. Windows was on its Balanced power plan, and the virus scanner and a few other programs were open; before each run the CPU was under 5% busy. On a quieter evening, with the High performance power plan, an earlier build measured 4.8 s (fast, a new prompt), 10.2 s (low memory, a new prompt) and 4.4 s (low memory, the same prompt again).
 
 **Laptop: Intel Core i7-11800H (8 cores, from 2021), 64 GB, Windows 11.** Measured on 2026-12-27 with an earlier build of this app, two passes of 5 pictures.
 
@@ -103,10 +103,10 @@ TODAY_CONDITIONS
 
 What was **not** measured:
 
-- A real 8 GB PC. In the lab the desktop PC was limited to the memory of an 8 GB PC. This is a simulation: its 24-core processor stayed. The low-memory setup then needed about 11 seconds for a new prompt (10.8 to 12.2 s).
+- A real 8 GB PC. In our tests the desktop PC was limited to the memory of an 8 GB PC. This is a simulation: its 24-core processor stayed. The low-memory setup then needed about 11 seconds for a new prompt (10.8 to 12.2 s).
 - A PC with 4 cores, an old processor (without AVX2), Windows 10, Linux, macOS.
 - The first start after a restart of the PC. It is slower, because the model files are read from the drive.
-- A Raspberry Pi. In the lab a Raspberry Pi 4 made a picture only with other model files and other code (about 13 minutes at 1024 px). This app does not run on it as it is.
+- A Raspberry Pi. In our tests a Raspberry Pi 4 made a picture only with other model files and other code (about 13 minutes at 1024 px). This app does not run on it as it is.
 
 To measure your own PC, close other programs and double-click **`benchmark.cmd`** (or run `python -m nogpu_images.benchmark`). It takes a few minutes and writes the numbers to `benchmark-results/results.txt`. It sends nothing anywhere. If you share your numbers, share that file: it names the processor, the RAM and the system, and not your PC's name or your user name.
 
@@ -195,7 +195,7 @@ Short version; the video tells the whole story with every number.
 - **Smaller files.** The model was converted to OpenVINO form with 8-bit weights: 3.4 GB on the drive.
 - **A small runner.** The usual library for this model needed about 10 seconds a picture and held 11.7 GB on the desktop PC. This app does the same steps itself, in about 130 lines (`recipe.py`), without that library.
 - **A decoder that calculates in 8 bits**, and **all cores** of the processor instead of only the fast ones.
-- **Nothing loaded twice.** In the fast setup the three parts stay in memory. Together: about 5 seconds a picture and 7.7 GB on the same PC.
+- **Nothing loaded twice.** In the fast setup the three parts stay in memory. Together: about 5 seconds a picture and 7.6 GB on the same PC.
 
 The calculating itself is done by [OpenVINO](https://github.com/openvinotoolkit/openvino), Intel's open-source engine. This app is the part around it.
 

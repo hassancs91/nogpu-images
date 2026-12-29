@@ -36,7 +36,7 @@
   label { font-weight: 700; }
   #idea { border: 0; background: none; padding: 8px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
   #idea:hover { color: var(--ink); }
-  textarea { display: block; width: 100%; height: 148px; resize: none; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); font-size: 18px; }
+  textarea { display: block; width: 100%; height: 124px; resize: none; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); font-size: 18px; }
   .start { display: flex; gap: 12px; margin-top: 14px; }
   #seedbox { flex: 0 0 128px; display: flex; flex-direction: column; justify-content: center; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); }
   #seedbox:focus-within { outline: 3px solid var(--yellow); outline-offset: 2px; }
@@ -46,13 +46,13 @@
   #go { flex: 1; min-height: 62px; font-size: 22px; font-weight: 750; border: 2px solid var(--ink); border-radius: 14px; background: var(--yellow); box-shadow: 0 4px 0 var(--ink); }
   #go:active:not(:disabled) { translate: 0 4px; box-shadow: none; }
   #go:disabled { background: #EEEEEA; color: var(--soft); cursor: default; }
-  #setups { margin: 16px 0 0; padding: 0; border: 0; }
+  #setups { margin: 14px 0 0; padding: 0; border: 0; }
   #setups legend { padding: 0; font-weight: 700; }
   #setups div { display: flex; gap: 8px; margin-top: 6px; }
-  #setups button { flex: 1; min-height: 40px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); font-weight: 650; }
+  #setups button { flex: 1; min-height: 38px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); font-weight: 650; }
   #setups button[aria-pressed="true"] { background: var(--yellow); }
   #setups button:disabled { color: var(--soft); cursor: default; }
-  #setupnote { margin: 6px 0 0; font-size: 14px; line-height: 1.35; color: var(--soft); }
+  #setupnote { margin: 5px 0 0; font-size: 14px; line-height: 1.35; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #problem { margin: 12px 0 0; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px; }
 
   .meter { flex: 1 1 190px; min-height: 176px; max-height: 300px; display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 14px; }
@@ -157,8 +157,8 @@
     "A lighthouse on a cliff during a storm, huge waves, dramatic sky, photograph"];
   const NOT_RUNNING = "NoGPU Images is not running. Start it again with setup-and-run.cmd.";
   const SETUP_NOTES = {
-    "fast": "Everything stays in memory: about 8 GB of RAM. Every prompt takes the same time.",
-    "low-memory": "One part of the model at a time: about 5 GB of RAM. A new prompt takes about twice as long; another picture of the same prompt does not." };
+    "fast": "Everything stays in memory: about 8 GB of RAM.",
+    "low-memory": "About 5 GB of RAM. A new prompt takes twice as long." };
   let idea = 0, setup = "", busy = false, ready = false, readings = [], offset = Infinity, grid = "", clock = null;
 
   // ---- pictures

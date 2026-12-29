@@ -20,7 +20,7 @@ def nobody(stage, grid):
 
 
 class FastPainter:
-    """The three parts, loaded once and kept in RAM (about 7.7 GB)."""
+    """The three parts, loaded once and kept in RAM (about 7.6 GB)."""
 
     name = FAST
 

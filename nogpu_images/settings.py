@@ -32,7 +32,7 @@ SETUPS = {
     FAST: "everything stays in memory (about 8 GB of RAM)",
     LOW_MEMORY: "one part of the model at a time (about 5 GB of RAM)",
 }
-# free RAM each setup wants before it starts; the lab PC held 7.65 GB and 4.4 to 4.7 GB
+# free RAM each setup wants before it starts; the app itself holds 7.6 GB and 4.4 to 4.7 GB
 FREE_GB = {FAST: 9.0, LOW_MEMORY: 5.0}
 DEFAULT_PORT = 8188
 GB = 10**9
