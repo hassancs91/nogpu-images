@@ -99,3 +99,13 @@ def test_downloaded_gb_counts_the_files(tmp_path):
     (tmp_path / "a" / "part").write_bytes(b"x" * 2_000_000)
     assert model_files.downloaded_gb(tmp_path) == pytest.approx(0.002)
     assert model_files.downloaded_gb(tmp_path / "not there") == 0
+
+
+def test_a_failed_download_prints_no_raw_error(tmp_path, capfd):
+    def offline(folder):
+        raise ConnectionError("raw detail")
+
+    with pytest.raises(ModelProblem):
+        model_files.ensure(tmp_path / "m", download=offline, say=lambda text: None)
+    printed = capfd.readouterr()
+    assert "raw detail" not in printed.out + printed.err

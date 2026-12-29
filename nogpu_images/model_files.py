@@ -53,6 +53,9 @@ def hub_download(folder):
     """The real download, from Hugging Face. It continues a download that was stopped."""
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")  # the download reports nothing extra
     from huggingface_hub import snapshot_download
+    from huggingface_hub.utils import logging as hub_logging
+
+    hub_logging.set_verbosity_error()  # no advice about tokens: the model needs no account
 
     snapshot_download(
         repo_id=MODEL_REPO,
