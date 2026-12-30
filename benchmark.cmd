@@ -5,6 +5,8 @@ title NoGPU Images timing test
 cd /d "%~dp0"
 set "PYTHONPATH="
 set "PYTHONHOME="
+rem PowerShell 7 leaves its own module path here, and the PowerShell of Windows then loses commands.
+set "PSModulePath="
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\setup.ps1"
 if errorlevel 1 (
   echo.
