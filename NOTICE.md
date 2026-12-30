@@ -36,9 +36,9 @@ The prompt reader is a modified Gemma model. By downloading or using it you agre
 | pillow 13.0.0 | saves the pictures | MIT-CMU |
 | tokenizers 0.22.2 | turns the prompt into numbers, by Hugging Face | Apache-2.0 |
 | psutil 7.2.2 | reads the CPU and RAM in use | BSD-3-Clause |
-| huggingface-hub 1.33.0 | downloads the model | Apache-2.0 |
+| huggingface-hub 1.33.0 | needed by tokenizers | Apache-2.0 |
 | hf-xet 1.8.2 | used by huggingface-hub | Apache-2.0 |
-| httpx 0.29.0, httpcore 1.0.9, click 8.5.1, fsspec 2026.9.0, idna 3.22 | used by huggingface-hub | BSD-3-Clause |
+| httpx 0.29.0, httpcore 1.0.9, click 8.5.1, fsspec 2026.9.0, idna 3.22 | httpx downloads the model; the others are used by it or by huggingface-hub | BSD-3-Clause |
 | anyio 4.16.0, filelock 4.7.0, h11 0.16.0, pyyaml 6.0.5 | used by huggingface-hub | MIT |
 | certifi 2026.11.20 | used by huggingface-hub | MPL-2.0 |
 | tqdm 4.70.2 | the download's progress bar | MPL-2.0 AND MIT |

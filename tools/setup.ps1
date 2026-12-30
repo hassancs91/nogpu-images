@@ -11,7 +11,7 @@ $UvVersion = '0.13.13'
 $UvSha256 = 'b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a'
 $UvUrl = "https://github.com/astral-sh/uv/releases/download/$UvVersion/uv-x86_64-pc-windows-msvc.zip"
 $PythonVersion = '3.13.18'
-$Modules = 'import openvino, numpy, PIL, tokenizers, psutil, huggingface_hub'
+$Modules = 'import openvino, numpy, PIL, tokenizers, psutil, httpx'
 
 $Root = Split-Path -Parent $PSScriptRoot
 $UvFolder = Join-Path $Root '.uv'

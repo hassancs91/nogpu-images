@@ -84,14 +84,11 @@ def test_a_full_drive_stops_before_the_download(tmp_path, monkeypatch):
 
 
 def test_the_real_download_asks_for_the_one_repo(tmp_path, monkeypatch):
-    import huggingface_hub
-
-    asked = {}
-    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda **named: asked.update(named))
-    model_files.hub_download(tmp_path)
-    assert asked["repo_id"] == settings.MODEL_REPO
-    assert asked["local_dir"] == str(tmp_path)
-    assert "text_encoder/*" in asked["allow_patterns"]
+    asked = []
+    monkeypatch.setattr(model_files, "fetch_all", lambda *given: asked.append(given))
+    model_files.real_download(tmp_path)
+    address = f"https://huggingface.co/{settings.MODEL_REPO}/resolve/{settings.MODEL_REVISION}"
+    assert asked == [(address, tmp_path)]
 
 
 def test_downloaded_gb_counts_the_files(tmp_path):

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent  # the folder that holds this pack
 
 # the converted model on Hugging Face: the one place that names it
 MODEL_REPO = "hassancs91/sana-sprint-0.6b-openvino-int8"
-MODEL_REVISION = None  # None is the newest files; a commit id here fixes the files for good
+MODEL_REVISION = "main"  # main is the newest files; a commit id here fixes the files for good
 MODEL_NAME = "sana-sprint-0.6b-openvino-int8"
 MODEL_SIZE_GB = 3.4
 # what a picture needs, as paths inside the model folder

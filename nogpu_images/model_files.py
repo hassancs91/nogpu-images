@@ -1,25 +1,13 @@
 """The model's files on this PC: are they all there? If not, the first-run download."""
 
 import logging
-import os
 import shutil
 from pathlib import Path
 
+from .download import fetch_all
 from .settings import GB, MODEL_FILES, MODEL_REPO, MODEL_REVISION, MODEL_SIZE_GB
 
 LOG = logging.getLogger("nogpu_images")
-# the parts a picture needs, and the licence and notice files that travel with the model
-WANTED = (
-    "text_encoder/*",
-    "transformer/*",
-    "vae_decoder_8bit_sums/*",
-    "tokenizer/*",
-    "*.md",
-    "*.txt",
-    "LICENSE*",
-    "NOTICE*",
-    "Notice*",
-)
 NEEDED_FREE_GB = MODEL_SIZE_GB + 0.6
 
 
@@ -49,23 +37,12 @@ def downloaded_gb(folder):
     return total / GB
 
 
-def hub_download(folder):
+def real_download(folder):
     """The real download, from Hugging Face. It continues a download that was stopped."""
-    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")  # the download reports nothing extra
-    from huggingface_hub import snapshot_download
-    from huggingface_hub.utils import logging as hub_logging
-
-    hub_logging.set_verbosity_error()  # no advice about tokens: the model needs no account
-
-    snapshot_download(
-        repo_id=MODEL_REPO,
-        revision=MODEL_REVISION,
-        local_dir=str(folder),
-        allow_patterns=list(WANTED),
-    )
+    fetch_all(f"https://huggingface.co/{MODEL_REPO}/resolve/{MODEL_REVISION}", folder)
 
 
-def ensure(folder, own_folder=False, download=hub_download, say=print):
+def ensure(folder, own_folder=False, download=real_download, say=print):
     """Make sure the model is in the folder; download it the first time. Returns the folder.
 
     own_folder: the person named this folder themselves, so nothing is downloaded into it.

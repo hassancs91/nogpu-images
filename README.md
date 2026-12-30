@@ -37,7 +37,7 @@ Good to know:
 - Keep the black window open while you use the app. Close it to stop the app.
 - Windows may ask before it runs a downloaded file. On "Windows protected your PC" click **More info**, then **Run anyway**. On "Open File - Security Warning" click **Run**.
 - If the window says the engine could not be loaded, install the "Microsoft Visual C++ Redistributable (x64)" from Microsoft and start again. The window shows the link.
-- If the download stops, start again: it continues where it stopped.
+- If the internet connection drops, the download continues by itself. If you close the app, start it again: it continues where it stopped. Every file is checked when it is complete.
 
 ## Install and start on Linux (by hand, not tested)
 
@@ -185,6 +185,7 @@ nogpu_images/          the app
   painter.py           the two setups
   recipe.py            how a picture is made: read the prompt, two steps, decode
   model_files.py       the model's files and their first download
+  download.py          downloads the files, continues after a dropped connection, checks them
   settings.py          names, places and limits
   meter.py             the CPU and RAM charts
   benchmark.py         the timing test
