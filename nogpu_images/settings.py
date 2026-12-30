@@ -30,7 +30,7 @@ MODEL_FILES = (
 FAST, LOW_MEMORY, AUTO = "fast", "low-memory", "auto"
 SETUPS = {
     FAST: "everything stays in memory (about 8 GB of RAM)",
-    LOW_MEMORY: "one part of the model at a time (about 5 GB of RAM)",
+    LOW_MEMORY: "the prompt reader leaves memory before the next step (about 5 GB of RAM)",
 }
 # free RAM each setup wants before it starts; the app itself holds 7.6 GB and 4.4 to 4.7 GB
 FREE_GB = {FAST: 9.0, LOW_MEMORY: 5.0}

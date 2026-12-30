@@ -4,7 +4,7 @@ A small app that makes AI pictures on your processor (CPU). It does not use a gr
 
 You type a prompt in your browser, click **Generate**, and get a 1024 x 1024 picture. On the desktop PC it was built on, a picture takes about 5 seconds. Everything runs on your own PC.
 
-This is the app from the first video of the channel [One Bit Less](https://www.youtube.com/@onebitless): **VIDEO LINK TO ADD**.
+This is the app from the first video of the channel [One Bit Less](https://www.youtube.com/@onebitless).
 
 ## What PC it needs
 
@@ -70,7 +70,7 @@ You choose the setup on the page, under the prompt. The app remembers your choic
 
 | | Fast | Low memory |
 |---|---|---|
-| How it works | All three parts of the model stay in memory | One part of the model in memory at a time |
+| How it works | All three parts of the model stay in memory | The prompt reader is removed from memory before the other two parts load |
 | RAM the app holds | 7.65 GB | 4.4 to 4.7 GB at the most |
 | A new prompt | about 5 seconds | about 10 to 11 seconds |
 | Another picture of the same prompt | about 5 seconds | about 4.5 seconds |

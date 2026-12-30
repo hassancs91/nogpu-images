@@ -29,7 +29,7 @@ from .settings import APP_NAME, GB, MODEL_SIZE_GB, SETUPS
 
 HERE = Path(__file__).resolve().parent
 LONGEST = 1000  # characters in a prompt
-FONTS = ("/fonts/schibsted.woff2", "/fonts/newsreader-display.woff2")
+FONTS = ("/fonts/archivo.woff2", "/fonts/plex-mono.woff2")
 WARM_UP = "a red fox in a forest"  # the first picture is slower, so one is made at the start
 LOG = logging.getLogger("nogpu_images")
 

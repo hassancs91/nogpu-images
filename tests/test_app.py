@@ -2,6 +2,7 @@
 
 import http.client
 import json
+import re
 import threading
 from http.server import ThreadingHTTPServer
 
@@ -75,12 +76,17 @@ def test_the_grid_view_is_32_by_32_colours():
 
 def test_the_page_and_its_state_are_served(running):
     _, port = running
-    answer, data = call(port, "GET", "/")
-    assert answer.status == 200 and b"<title>NoGPU Images</title>" in data
+    answer, page = call(port, "GET", "/")
+    assert answer.status == 200 and b"<title>NoGPU Images</title>" in page
     answer, data = call(port, "GET", "/state")
     state = json.loads(data)
     assert state["ready"] and state["setup"] == "fast" and state["problem"] == ""
-    assert call(port, "GET", "/fonts/schibsted.woff2")[0].status == 200
+    # every font the page asks for comes from this folder, with its licence beside it: no internet
+    fonts = re.findall(r"url\((/fonts/[\w-]+)\.woff2\)", page.decode())
+    assert len(fonts) == 2 and b"http" not in page
+    for font in fonts:
+        assert call(port, "GET", font + ".woff2")[0].status == 200
+        assert (app.HERE / f"{font[1:]}-OFL.txt").is_file()
     assert call(port, "GET", "/state?after=abc")[0].status == 400
     assert call(port, "GET", "/../settings.py")[0].status == 404
 

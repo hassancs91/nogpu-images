@@ -1,4 +1,5 @@
-"""The two setups that make a picture: Fast keeps every part loaded, Low memory one at a time.
+"""The two setups that make a picture: Fast keeps every part loaded, Low memory never holds the prompt
+reader together with the other two.
 
 Both give the same pixels for the same prompt and seed. They differ in RAM and in waiting:
   FastPainter       all three parts stay in RAM; every picture reads its prompt again
@@ -56,7 +57,7 @@ class FastPainter:
 
 
 class LowMemoryPainter:
-    """One part in RAM at a time (about 4.4 to 4.7 GB at the most)."""
+    """The prompt reader never in RAM with the other two parts (4.4 to 4.7 GB at the most)."""
 
     name = LOW_MEMORY
 

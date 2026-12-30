@@ -8,6 +8,8 @@ NoGPU Images is under the MIT licence (see `LICENSE`). It stands on the work bel
 |---|---|---|
 | `nogpu_images/prompt_instruction.txt`: the text put in front of every prompt, unchanged | [NVlabs/Sana](https://github.com/NVlabs/Sana), Copyright 2024 Nvidia | Apache 2.0, text in `licenses/Apache-2.0.txt` |
 | `nogpu_images/recipe.py`: our own code. It follows the steps of `SanaSprintPipeline` and `SCMScheduler` | [diffusers](https://github.com/huggingface/diffusers), by Hugging Face | Apache 2.0, text in `licenses/Apache-2.0.txt` |
+| `nogpu_images/fonts/archivo.woff2` | [Archivo](https://github.com/Omnibus-Type/Archivo), Copyright 2020 The Archivo Project Authors | SIL Open Font License 1.1, text in `nogpu_images/fonts/archivo-OFL.txt` |
+| `nogpu_images/fonts/plex-mono.woff2` | [IBM Plex Mono](https://github.com/IBM/plex) Medium, IBM's own file, unchanged, Copyright 2017 IBM Corp. with Reserved Font Name "Plex" | SIL Open Font License 1.1, text in `nogpu_images/fonts/plex-mono-OFL.txt` |
 | `nogpu_images/fonts/newsreader-display.woff2` | [Newsreader](https://github.com/productiontype/Newsreader), Copyright 2020 The Newsreader Project Authors | SIL Open Font License 1.1, text in `nogpu_images/fonts/newsreader-OFL.txt` |
 | `nogpu_images/fonts/schibsted.woff2` | [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), Copyright 2023 The Schibsted-Grotesk Project Authors | SIL Open Font License 1.1, text in `nogpu_images/fonts/schibsted-grotesk-OFL.txt` |
 
