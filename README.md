@@ -1,10 +1,27 @@
-# NoGPU Images
+<h1 align="center">NoGPU Images</h1>
 
-A small app that makes AI pictures on your processor (CPU). It does not use a graphics card.
+<p align="center"><b>Make 1024 x 1024 AI pictures on your processor. No graphics card needed.</b></p>
 
-You type a prompt in your browser, click **Generate**, and get a 1024 x 1024 picture. On the desktop PC it was built on, a picture takes about 5 seconds. Everything runs on your own PC.
+<p align="center">
+  <a href="#install-and-start-on-windows">Install</a> ·
+  <a href="#how-fast-is-it">How fast is it</a> ·
+  <a href="#honest-limits">Honest limits</a> ·
+  <a href="https://huggingface.co/hassancs91/sana-sprint-0.6b-openvino-int8">Model files</a> ·
+  <a href="https://www.youtube.com/@onebitless">YouTube</a> ·
+  <a href="#support">Support</a>
+</p>
+
+![The app: the prompt on the left, the finished pictures with their times on the right](docs/images/app.jpg)
+
+Type a prompt in your browser, click **Generate**, and get a picture. On the desktop PC it was built on, a picture takes about **5 seconds**, with the graphics card not used. Everything runs on your own PC: your prompts and pictures are not sent anywhere.
 
 This is the app from the first video of the channel [One Bit Less](https://www.youtube.com/@onebitless).
+
+## What it makes
+
+![Eight pictures: an owl, paper cut mountains, a red car, a robot, an astronaut, a frog, northern lights, a stained glass bird](docs/images/examples.jpg)
+
+All eight were made with this app in the fast setup, between 4.1 and 4.7 seconds each, on the desktop PC described in [How fast is it](#how-fast-is-it).
 
 ## What PC it needs
 
@@ -66,6 +83,8 @@ The app answers only your own PC (`127.0.0.1`). Your prompts and pictures are no
 
 ## The two setups
 
+![Fast: 7.65 GB and about 5 seconds. Low memory: 4.4 to 4.7 GB and 10 to 11 seconds](docs/images/setups.jpg)
+
 You choose the setup on the page, under the prompt. The app remembers your choice.
 
 | | Fast | Low memory |
@@ -96,7 +115,12 @@ All times are for one 1024 x 1024 picture, 2 steps, CPU only, with the model alr
 
 The same numbers are on the model's page on Hugging Face.
 
+<details>
+<summary>A second check, on a freshly installed copy</summary>
+
 This repo's own check, on 2026-12-29, freshly installed: 4.6 s for a new prompt in the fast setup (4.5 to 5.2) and 11.0 s in the low-memory setup (10.6 to 13.2). It was measured on the Balanced power plan with other programs open (the virus scanner among them). For a new prompt in the low-memory setup, count on 10 to 11 seconds. The same prompt again took 4.6 s in both setups, a start of the app to the first picture 11.3 s (fast) and 12.0 s (low memory), and the app held 7.6 and 4.7 GB at the most. Each time is a median, with the lowest and the highest in brackets: of 30 new prompts, 15 repeats and 3 starts for each setup (3 runs of the timing test).
+
+</details>
 
 **Laptop: Intel Core i7-11800H (8 cores, from 2021), 64 GB, Windows 11.** Measured on 2026-12-27 with an earlier build of this app, 8 threads, two passes of 5 pictures.
 
@@ -108,16 +132,23 @@ This repo's own check, on 2026-12-29, freshly installed: 4.6 s for a new prompt 
 
 This laptop ran at 95 °C during the test, and its fans have a known problem. A healthy laptop of this class may be a little faster.
 
-What was **not** measured:
+<details>
+<summary>What was not measured</summary>
 
 - A real 8 GB PC. In our tests the desktop PC was limited to the memory of an 8 GB PC. This is a simulation: its 24-core processor stayed. The low-memory setup then needed about 11 seconds for a new prompt (10.8 to 12.2 s).
 - A PC with 4 cores, an AMD processor, an old processor (without AVX2), Windows 10, Linux, macOS.
 - The first start after a restart of the PC. It is slower, because the model files are read from the drive.
 - A Raspberry Pi. In our tests a Raspberry Pi 4 made a picture only with other model files and other code (about 13 minutes at 1024 px). This app does not run on it as it is.
 
-To measure your own PC, close other programs and double-click **`benchmark.cmd`** (or run `python -m nogpu_images.benchmark`). It takes a few minutes and writes the numbers to `benchmark-results/results.txt`. It sends nothing anywhere. If you share your numbers, share that file: it names the processor, the RAM and the system, and not your PC's name or your user name.
+</details>
+
+### Measure your own PC
+
+Close other programs and double-click **`benchmark.cmd`** (or run `python -m nogpu_images.benchmark`). It takes a few minutes and writes the numbers to `benchmark-results/results.txt`. It sends nothing anywhere. If you share your numbers, share that file: it names the processor, the RAM and the system, and not your PC's name or your user name.
 
 ## Honest limits
+
+![A hand with wrong fingers around a cup, and a shop sign with broken letters](docs/images/limits.jpg)
 
 - **Hands.** Hands and fingers often come out wrong.
 - **Text in pictures.** Text in a picture (a sign, a label) is weaker than with larger, slower models, and can come out as wrong letters.
@@ -127,6 +158,20 @@ To measure your own PC, close other programs and double-click **`benchmark.cmd`*
 - The same prompt and seed give the same picture on the same PC. On another processor the pixels can differ a little: on the laptop it was the same scene to the eye, with different pixels.
 - Tested on two PCs, both with an Intel processor and Windows 11. Everything else is untested.
 - It is not the first project of its kind and does not claim to be the fastest. FastSD CPU and sana.c, for example, also make pictures on a CPU.
+
+## How it was made
+
+![An image model has three parts: the text encoder, the diffusion model and the decoder](docs/images/three-parts.jpg)
+
+Short version; the video tells the whole story with every number.
+
+- **A model that needs 2 steps.** Sana-Sprint 0.6B makes a picture in 2 steps. The other models we tried needed 4 or 8, and minutes instead of seconds.
+- **Smaller files.** The model was converted to OpenVINO form with 8-bit weights: 3.4 GB on the drive. The scripts that did it are in [conversion/](conversion/README.md).
+- **A small runner.** The usual library for this model needed about 10 seconds a picture and held 11.7 GB on the desktop PC. This app does the same steps itself, in about 130 lines (`recipe.py`), without that library.
+- **A decoder that calculates in 8 bits**, and **all cores** of the processor instead of only the fast ones.
+- **Nothing loaded twice.** In the fast setup the three parts stay in memory. Together: about 5 seconds a picture and 7.65 GB on the same PC.
+
+The calculating itself is done by [OpenVINO](https://github.com/openvinotoolkit/openvino), Intel's open-source engine. This app is the part around it.
 
 ## The model and its licences
 
@@ -175,6 +220,9 @@ tokenizer/tokenizer.json
 
 ## What is in this folder
 
+<details>
+<summary>Show the files, and how to run the tests</summary>
+
 ```
 setup-and-run.cmd      double-click: prepares the app the first time, then starts it
 benchmark.cmd          double-click: the timing test
@@ -191,22 +239,17 @@ nogpu_images/          the app
   benchmark.py         the timing test
 tools/setup.ps1        what setup-and-run.cmd runs to prepare the app
 tests/                 tests that run without the model, and one that needs it
+docs/images/           the pictures of this page
 conversion/            how the model's files were made; the app does not need it
 ```
 
 To run the tests: `.venv\Scripts\python -m pip install -r requirements-dev.txt` (on Windows with the app's own setup: `.uv\uv pip install --python .venv\Scripts\python.exe -r requirements-dev.txt`), then `.venv\Scripts\python -m pytest`.
 
-## How it was made
+</details>
 
-Short version; the video tells the whole story with every number.
+## Support
 
-- **A model that needs 2 steps.** Sana-Sprint 0.6B makes a picture in 2 steps. The other models we tried needed 4 or 8, and minutes instead of seconds.
-- **Smaller files.** The model was converted to OpenVINO form with 8-bit weights: 3.4 GB on the drive. The scripts that did it are in [conversion/](conversion/README.md).
-- **A small runner.** The usual library for this model needed about 10 seconds a picture and held 11.7 GB on the desktop PC. This app does the same steps itself, in about 130 lines (`recipe.py`), without that library.
-- **A decoder that calculates in 8 bits**, and **all cores** of the processor instead of only the fast ones.
-- **Nothing loaded twice.** In the fast setup the three parts stay in memory. Together: about 5 seconds a picture and 7.65 GB on the same PC.
-
-The calculating itself is done by [OpenVINO](https://github.com/openvinotoolkit/openvino), Intel's open-source engine. This app is the part around it.
+This project is free. If you find it useful, a paid subscription to [my Substack](https://hasanaboulhasan.substack.com/subscribe) helps fund the next experiments. A star on this repo and your own benchmark numbers help too.
 
 ## Licence
 
